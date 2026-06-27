@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم برياني هاوس الهندي والباكستاني</title>
+  <meta name="description" content="مطعم برياني هاوس الهندي والباكستاني — اعرض موقعنا وتصفح القائمة أو اتصل بنا." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a227;
+      --burgundy: #6b1d1d;
+      --burgundy-dark: #4a1212;
+      --cream: #faf6f0;
+      --text: #2c1810;
+      --shadow: 0 12px 40px rgba(44, 24, 16, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans Arabic", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201, 162, 39, 0.18), transparent 40%),
+        linear-gradient(180deg, #fff8ee 0%, var(--cream) 100%);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem calc(3rem + env(safe-area-inset-bottom));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(107, 29, 29, 0.08);
+      color: var(--burgundy);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.6rem);
+      line-height: 1.35;
+      color: var(--burgundy-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .title-en {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: rgba(44, 24, 16, 0.65);
+      margin-bottom: 0.75rem;
+      direction: ltr;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(44, 24, 16, 0.72);
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      color: var(--burgundy);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .phone-link:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1.75rem 0 2rem;
+    }
+
+    @media (min-width: 520px) {
+      .actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn {
+        width: auto;
+        min-width: 180px;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-menu {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(107, 29, 29, 0.28);
+    }
+
+    .btn-menu:hover {
+      box-shadow: 0 14px 28px rgba(107, 29, 29, 0.34);
+    }
+
+    .btn-phone {
+      background: #fff;
+      color: var(--burgundy-dark);
+      border: 2px solid rgba(201, 162, 39, 0.45);
+      box-shadow: var(--shadow);
+      direction: ltr;
+    }
+
+    .btn-directions {
+      background: #fff;
+      color: var(--burgundy-dark);
+      border: 2px solid rgba(201, 162, 39, 0.45);
+      box-shadow: var(--shadow);
+    }
+
+    .map-card {
+      background: #fff;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+    }
+
+    .map-card-header {
+      padding: 1rem 1.25rem;
+      background: linear-gradient(90deg, rgba(107, 29, 29, 0.06), rgba(201, 162, 39, 0.08));
+      border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+    }
+
+    .map-card-header h2 {
+      font-size: 1.2rem;
+      color: var(--burgundy-dark);
+    }
+
+    .map-card-header p {
+      font-size: 0.92rem;
+      color: rgba(44, 24, 16, 0.7);
+      margin-top: 0.2rem;
+    }
+
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+      background: #e8e0d4;
+    }
+
+    @media (min-width: 520px) {
+      .map-wrap {
+        aspect-ratio: 16 / 10;
+        min-height: 320px;
+      }
+    }
+
+    .map-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(44, 24, 16, 0.55);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <span class="badge">مطبخ هندي وباكستاني</span>
+      <h1>مطعم برياني هاوس الهندي والباكستاني</h1>
+      <p class="title-en">Biryani House Indian &amp; pakistani Restaurant</p>
+      <p class="subtitle">نكهات أصيلة ومكونات طازجة وضيافة دافئة. اعثر علينا على الخريطة أو تصفح قائمتنا الكاملة عبر الإنترنت.</p>
+      <a class="phone-link" href="tel:+905515895894">+90 551 589 5894</a>
+    </header>
+
+    <div class="actions">
+      <a
+        class="btn btn-menu"
+        href="https://theresto360.com/qr-menu/biryani-house-indian-restaurant"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        عرض القائمة
+      </a>
+      <a class="btn btn-phone" href="tel:+905515895894">
+        اتصل بنا
+      </a>
+      <a
+        class="btn btn-directions"
+        href="https://maps.app.goo.gl/PM1kL8vGqhFEaVTZ6"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        الحصول على الاتجاهات
+      </a>
+    </div>
+
+    <section class="map-card" aria-label="موقع المطعم">
+      <div class="map-card-header">
+        <h2>موقعنا</h2>
+        <p>مطعم برياني هاوس الهندي</p>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          title="مطعم برياني هاوس الهندي والباكستاني على خرائط جوجل"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=40.9904229,39.7787774&amp;hl=ar&amp;z=17&amp;output=embed"
+        ></iframe>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> مطعم برياني هاوس الهندي والباكستاني
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
